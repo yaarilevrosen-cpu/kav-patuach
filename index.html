@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>קו פתוח · תחבורה ציבורית בזמן אמת</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FF4A1C'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=Karantina:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="#" data-go="live" aria-label="קו פתוח">
+      <span class="brand-mark"><i></i></span>
+      <span class="brand-name">קו פתוח</span>
+      <span class="brand-sub">OPEN&nbsp;BUS<br />STRIDE&nbsp;·&nbsp;IL</span>
+    </a>
+
+    <form class="omni" id="omni" autocomplete="off">
+      <svg viewBox="0 0 24 24" class="ico"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="omni-input" type="search" placeholder="מספר קו, קוד תחנה או עיר" />
+      <kbd>/</kbd>
+    </form>
+
+    <div class="top-right">
+      <div class="feed" id="feed" title="מצב הנתונים">
+        <span class="feed-dot"></span>
+        <span class="feed-text" id="feed-text">מתחבר…</span>
+      </div>
+      <div class="clock" id="clock">--:--<small>:--</small></div>
+      <button class="icon-btn" id="theme-btn" title="מצב תצוגה" aria-label="מצב תצוגה">
+        <svg viewBox="0 0 24 24" class="ico"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel" id="panel">
+      <nav class="tabs" id="tabs">
+        <button data-go="live" class="on"><b>01</b>חי</button>
+        <button data-go="lines"><b>02</b>קווים</button>
+        <button data-go="stops"><b>03</b>תחנות</button>
+        <button data-go="operators"><b>04</b>מפעילים</button>
+        <button data-go="saved"><b>05</b>שמורים</button>
+      </nav>
+      <div class="views" id="views"></div>
+    </aside>
+
+    <section class="mapwrap">
+      <div id="map" dir="ltr"></div>
+
+      <div class="map-ui map-ui--tl">
+        <button class="chip-btn" id="locate-btn">
+          <svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>
+          המיקום שלי
+        </button>
+        <button class="chip-btn" id="refresh-btn" title="רענון עכשיו">
+          <svg viewBox="0 0 24 24" class="ico"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+          <span id="refresh-count">20</span>
+        </button>
+      </div>
+
+      <div class="focus-pill" id="focus-pill" hidden></div>
+      <div class="zoom-hint" id="zoom-hint" hidden>התקרבו למפה כדי לראות מספרי קווים</div>
+
+      <div class="vcard" id="vcard" hidden></div>
+
+      <footer class="ticker" id="ticker">
+        <div class="tick"><span>בתצוגה</span><b id="t-count">—</b><em>כלי רכב</em></div>
+        <div class="tick"><span>מהירות ממוצעת</span><b id="t-speed">—</b><em>קמ״ש</em></div>
+        <div class="tick"><span>בתנועה</span><b id="t-moving">—</b><em>%</em></div>
+        <div class="tick"><span>מפעילים</span><b id="t-ops">—</b></div>
+        <div class="tick tick--wide"><span>עדכון אחרון מהשטח</span><b id="t-latest">—</b><em id="t-lag"></em></div>
+        <div class="progress"><i id="progress"></i></div>
+      </footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
